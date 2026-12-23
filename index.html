@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e9ede5">
+  <meta name="description" content="Cielo di Biagio Raucci: le previsioni del tempo diventano un paesaggio animato in pixel art. Scegli una località e attraversa la giornata, un’ora alla volta.">
+  <meta name="author" content="Biagio Raucci">
+  <title>Cielo di Biagio Raucci — Il meteo, in un paesaggio</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 4.5 4.5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h12a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3M5 16h4a3 3 0 1 1-3 3"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13Z"/><path d="M8.5 15a3.5 3.5 0 0 0 3.5 3.5"/></symbol>
+    <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0Z"/><path d="M12 8v9"/><circle cx="12" cy="18" r="1"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-.7-10A7 7 0 0 1 19 9a4.5 4.5 0 0 1-.5 9Z"/></symbol>
+    <symbol id="i-rain" viewBox="0 0 24 24"><path d="M5 14a4 4 0 0 1 0-8A6 6 0 0 1 16 6a4 4 0 1 1 3 8M7 17l-1 3m6-3-1 3m6-3-1 3"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4m13 9-4 1 1 4M4 14l4 1-1 4m13-9-4-1 1-4"/></symbol>
+    <symbol id="i-storm" viewBox="0 0 24 24"><path d="M5 14a4 4 0 0 1 0-8A6 6 0 0 1 16 6a4 4 0 1 1 3 8M13 11l-5 7h5l-2 5 7-9h-5Z"/></symbol>
+    <symbol id="i-fog" viewBox="0 0 24 24"><path d="M5 10a4 4 0 0 1 .5-8A7 7 0 0 1 18 6a4 4 0 0 1 2 4M3 14h18M6 18h15M3 22h15"/></symbol>
+    <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M3 17h18M2 21h20M6 17a6 6 0 0 1 12 0M12 2v7M8 6l4-4 4 4M3 11l2 2m14 0 2-2"/></symbol>
+    <symbol id="i-sunset" viewBox="0 0 24 24"><path d="M3 17h18M2 21h20M6 17a6 6 0 0 1 12 0M12 2v7M8 5l4 4 4-4M3 11l2 2m14 0 2-2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 8A9 9 0 0 0 4 6L2 9m0-6v6h6M4 16a9 9 0 0 0 16 2l2-3m0 6v-6h-6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/></symbol>
+  </defs></svg>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Cielo di Biagio Raucci, pagina iniziale">
+        <svg class="brand-sun" viewBox="0 0 30 30" aria-hidden="true"><path fill="currentColor" d="M13 0h4v5h-4zM13 25h4v5h-4zM0 13h5v4H0zM25 13h5v4h-5zM4 4h4v4H4zM22 4h4v4h-4zM4 22h4v4H4zM22 22h4v4h-4zM10 7h10v3h3v10h-3v3H10v-3H7V10h3z"/></svg>
+        <span>Cielo<span class="brand-owner">di Biagio Raucci</span></span>
+      </a>
+      <button class="location-button" id="open-search" aria-haspopup="dialog"><svg class="icon"><use href="#i-pin"/></svg><span id="header-place">Frattaminore</span><svg class="icon chevron"><use href="#i-chevron"/></svg></button>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div><p class="eyebrow" id="today-date">UNA GIORNATA, UN’ORA ALLA VOLTA</p><h1 id="page-title">Ogni ora, un altro cielo.</h1><p class="intro-copy">Scegli un’ora. Lascia che il paesaggio ti racconti il tempo.</p></div>
+        <div class="day-tabs" role="group" aria-label="Giorno delle previsioni"><button id="day-today" class="active" aria-pressed="true">Oggi</button><button id="day-tomorrow" aria-pressed="false">Domani</button></div>
+      </section>
+
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div class="weather-layout">
+        <section class="weather-card" id="weather-card" aria-label="Paesaggio meteo e previsioni orarie" aria-busy="true">
+          <div class="landscape" id="landscape">
+            <canvas id="scene" width="384" height="252" aria-hidden="true"></canvas>
+            <div class="scene-shade"></div>
+            <div class="scene-caption"><h2 id="scene-place">Frattaminore</h2><p id="condition">Apro una finestra sul cielo…</p><span id="scene-date">Previsioni della giornata</span></div>
+            <div class="temperature" id="temperature" aria-label="Temperatura in caricamento"><span class="temp-placeholder">—°</span></div>
+            <div class="scene-bottom"><span class="scene-time" id="scene-time">ORA</span><button id="motion-toggle" class="glass-button" aria-label="Metti in pausa il paesaggio" aria-pressed="false" title="Metti in pausa il paesaggio"><svg class="icon"><use href="#i-pause"/></svg></button></div>
+            <div class="loading-overlay" id="loading-overlay"><span class="pixel-loader" aria-hidden="true"></span><span id="loading-label">Cerco il tuo cielo</span></div>
+          </div>
+          <div class="timeline">
+            <div class="timeline-heading"><span>LA GIORNATA</span><span id="chart-unit">TEMPERATURA · °C</span></div>
+            <div class="timeline-track" id="timeline-track">
+              <div class="bars" id="hour-bars" aria-hidden="true"></div>
+              <div class="hour-marker" id="hour-marker" aria-hidden="true"><span id="marker-time">—</span><div class="marker-symbol" id="marker-symbol"></div></div>
+              <input id="hour-slider" class="hour-slider" type="range" min="0" max="23" value="12" step="1" aria-label="Ora delle previsioni" aria-describedby="timeline-help" disabled>
+            </div>
+            <div class="timeline-labels" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+            <div class="timeline-controls"><p id="timeline-help"><span class="drag-symbol" aria-hidden="true">↔</span> Scorri le ore per esplorare</p><div><button id="now-button" class="now-button" disabled>Adesso</button><button id="play-button" class="play-button" aria-label="Riproduci la giornata" aria-pressed="false" disabled><svg class="icon"><use href="#i-play"/></svg></button></div></div>
+          </div>
+        </section>
+
+        <aside class="details" aria-labelledby="details-title">
+          <div class="details-top"><span class="eyebrow" id="details-kicker">IL TEMPO DI OGGI</span><button id="refresh-button" class="icon-button" aria-label="Aggiorna le previsioni" title="Aggiorna le previsioni"><svg class="icon"><use href="#i-refresh"/></svg></button></div>
+          <h2 id="details-title">Il cielo si prepara.</h2>
+          <p class="day-description" id="day-description">Tra poco, la tua giornata prende forma.</p>
+          <div class="minmax"><div><span>Minima</span><strong id="daily-min">—<small>°</small></strong></div><div><span>Massima</span><strong id="daily-max">—<small>°</small></strong></div><div class="daily-icon" id="daily-icon" aria-hidden="true"><svg class="icon"><use href="#i-cloud"/></svg></div></div>
+          <div class="detail-hour"><span id="detail-hour-label">In questo momento</span><span id="detail-hour-time">—</span></div>
+          <dl class="metrics">
+            <div><dt><svg class="icon"><use href="#i-thermo"/></svg>Percepita</dt><dd id="metric-feels">—</dd></div>
+            <div><dt><svg class="icon"><use href="#i-drop"/></svg>Prob. precipitazioni</dt><dd id="metric-rain">—</dd></div>
+            <div><dt><svg class="icon"><use href="#i-wind"/></svg>Vento</dt><dd id="metric-wind">—</dd></div>
+            <div><dt><svg class="icon"><use href="#i-drop"/></svg>Umidità</dt><dd id="metric-humidity">—</dd></div>
+          </dl>
+          <div class="sun-times"><div><svg class="icon"><use href="#i-sunrise"/></svg><span>Alba<strong id="sunrise-time">—</strong></span></div><div><svg class="icon"><use href="#i-sunset"/></svg><span>Tramonto<strong id="sunset-time">—</strong></span></div></div>
+          <p class="update-status" id="update-status" aria-live="polite">Collegamento alle previsioni…</p>
+        </aside>
+      </div>
+
+      <section class="hourly-section" aria-labelledby="hourly-title">
+        <div class="section-heading"><h2 id="hourly-title">La giornata, nel dettaglio</h2><span id="hourly-note">Ore locali della località scelta</span></div>
+        <div class="hourly-list" id="hourly-list" tabindex="0" role="group" aria-label="Previsioni di ogni ora"></div>
+      </section>
+    </main>
+
+    <footer><p><strong>Cielo · Biagio Raucci</strong><br>Un piccolo paesaggio. Le previsioni della tua giornata.</p><div><span>Dati <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · Località <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a></span><button id="about-button" class="text-button">Come funziona <svg class="icon"><use href="#i-info"/></svg></button></div></footer>
+  </div>
+
+  <dialog id="location-dialog" class="location-dialog" aria-labelledby="search-title">
+    <div class="dialog-header"><div><p class="eyebrow">UN ALTRO ORIZZONTE</p><h2 id="search-title">Dove guardiamo il cielo?</h2></div><button class="icon-button" id="close-search" aria-label="Chiudi ricerca"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <form id="search-form" role="search"><label class="search-field"><svg class="icon"><use href="#i-search"/></svg><input id="location-input" type="search" placeholder="Cerca una città o un paese" autocomplete="off" spellcheck="false" aria-label="Nome della località" aria-controls="search-results"><kbd>Invio</kbd></label></form>
+    <button class="geolocate-button" id="geolocate"><svg class="icon"><use href="#i-locate"/></svg>Usa la mia posizione</button>
+    <p class="search-status" id="search-status" role="status">Le tue località</p>
+    <div id="search-results" class="search-results"></div>
+    <p class="search-footnote">La scelta resta salvata su questo dispositivo.</p>
+  </dialog>
+
+  <dialog id="about-dialog" class="about-dialog" aria-labelledby="about-title">
+    <div class="dialog-header"><h2 id="about-title">Il tempo diventa paesaggio.</h2><button class="icon-button" id="close-about" aria-label="Chiudi informazioni"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <p>Cielo, la webapp meteo di Biagio Raucci, trasforma le previsioni orarie in una piccola scena animata: la luce segue alba e tramonto della località, mentre nuvole, pioggia e neve rispondono alle condizioni previste.</p>
+    <p>Trascina il cursore sulle ore, tocca una previsione o usa i tasti freccia. Il tasto di riproduzione attraversa la giornata; <strong>Adesso</strong> torna alle condizioni attuali. Puoi fermare le animazioni con il pulsante nel paesaggio.</p>
+    <p>L’altezza delle barre mostra l’andamento relativo della temperatura nella giornata. Le barre tratteggiate indicano ore con pioggia o neve previste; la probabilità di precipitazioni è riportata nei dettagli. La sintesi del giorno considera la condizione più significativa, che può differire da quella dell’ora selezionata.</p>
+    <p>Il paesaggio è un’illustrazione: non riproduce la geografia della città. Le condizioni attuali e le previsioni provengono da modelli meteorologici; non sono letture di una stazione sul posto.</p>
+    <p>Dati <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>, località <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a>, licenza <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. I valori sono arrotondati e rappresentati graficamente. L’API gratuita è destinata all’uso personale e non commerciale.</p>
+    <p>Località e ultime previsioni vengono memorizzate solo nel browser. La posizione del dispositivo viene richiesta esclusivamente premendo il pulsante dedicato e inviata a Open-Meteo per ottenere il meteo.</p>
+  </dialog>
+  <div class="sr-only" id="selection-announcement" aria-live="polite"></div>
+</body>
+</html>
